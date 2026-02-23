@@ -1,0 +1,76 @@
+.yt-download {
+  padding: 1.5rem 2rem 2.5rem;
+  color: #e5e7eb;
+}
+
+.yt-download h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+  color: #fff;
+}
+
+.yt-help {
+  margin: 0 0 1.2rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.yt-label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.yt-label input {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.yt-download-btn {
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  border: none;
+  background: #6366f1;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.yt-download-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.yt-progress {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.yt-progress progress {
+  flex: 1;
+  height: 12px;
+}
+
+.yt-status {
+  margin-top: 0.6rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.yt-error {
+  margin-top: 0.6rem;
+  color: #fca5a5;
+}
+
+.yt-download-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #a5b4fc;
+  text-decoration: underline;
+}

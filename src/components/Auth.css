@@ -65,6 +65,16 @@
   background: rgba(255, 255, 255, 0.11);
 }
 
+.auth-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.auth-name-row input {
+  margin-bottom: 0.85rem;
+}
+
 .auth-form button[type='submit'] {
   width: 100%;
   padding: 0.88rem;

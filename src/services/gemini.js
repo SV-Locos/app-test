@@ -128,11 +128,11 @@ export const streamChat = async function* (history, newMessage, imageParts = [],
 // executeFn(toolName, args) → plain JS object with the result
 // Returns the final text response from the model.
 
-export const chatWithCsvTools = async (history, newMessage, csvHeaders, executeFn) => {
+export const chatWithTools = async (history, newMessage, toolDeclarations, executeFn) => {
   const systemInstruction = await loadSystemPrompt();
   const model = genAI.getGenerativeModel({
     model: MODEL,
-    tools: [{ functionDeclarations: CSV_TOOL_DECLARATIONS }],
+    tools: [{ functionDeclarations: toolDeclarations }],
   });
 
   const baseHistory = history.map((m) => ({
@@ -153,12 +153,7 @@ export const chatWithCsvTools = async (history, newMessage, csvHeaders, executeF
 
   const chat = model.startChat({ history: chatHistory });
 
-  // Include column names so the model can match user intent to exact column names
-  const msgWithContext = csvHeaders?.length
-    ? `[CSV columns: ${csvHeaders.join(', ')}]\n\n${newMessage}`
-    : newMessage;
-
-  let response = (await chat.sendMessage(msgWithContext)).response;
+  let response = (await chat.sendMessage(newMessage)).response;
 
   // Accumulate chart payloads and a log of every tool call made
   const charts = [];
@@ -172,7 +167,7 @@ export const chatWithCsvTools = async (history, newMessage, csvHeaders, executeF
 
     const { name, args } = funcCall.functionCall;
     console.log('[CSV Tool]', name, args);
-    const toolResult = executeFn(name, args);
+    const toolResult = await executeFn(name, args);
     console.log('[CSV Tool result]', toolResult);
 
     // Log the call for persistence
@@ -191,4 +186,12 @@ export const chatWithCsvTools = async (history, newMessage, csvHeaders, executeF
   }
 
   return { text: response.text(), charts, toolCalls };
+};
+
+export const chatWithCsvTools = async (history, newMessage, csvHeaders, executeFn) => {
+  // Include column names so the model can match user intent to exact column names
+  const msgWithContext = csvHeaders?.length
+    ? `[CSV columns: ${csvHeaders.join(', ')}]\n\n${newMessage}`
+    : newMessage;
+  return chatWithTools(history, msgWithContext, CSV_TOOL_DECLARATIONS, executeFn);
 };
